@@ -1,16 +1,61 @@
+
 <!DOCTYPE html>
-<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Naprendszer – Új égitest</title>
-<link rel="stylesheet" href="dist/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="style.css"></head>
-<body><div class="container page-wrap"><nav class="navbar navbar-expand-md navbar-light"><div class="container-fluid"><a class="navbar-brand" href="index.html">Naprendszer</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Kezdőoldal</a></li><li class="nav-item"><a class="nav-link" href="bolygok.html">Égitestek</a></li><li class="nav-item"><a class="nav-link active" href="hozzaadas.html">Új égitest rögzítése</a></li><li class="nav-item"><a class="nav-link" href="bolygotorles.html">Égitestek törlése</a></li></ul></div></div></nav>
-<main class="form-area"><h1 class="text-center mb-4">Új égitest rögzítése</h1><div id="uzenet" class="alert d-none"></div>
-<form id="hozzaadasForm"><div class="mb-3"><label for="tipus_id" class="form-label">Égitest típusa</label><select class="form-select" id="tipus_id" name="tipus_id" required><option value="">Betöltés...</option></select></div>
-<div class="mb-3"><label for="neve" class="form-label">Az égitest neve</label><input class="form-control" id="neve" name="neve" required></div>
-<div class="mb-3"><label for="tomeg" class="form-label">Tömege (Földhöz viszonyítva)</label><input type="number" step="any" min="0" class="form-control" id="tomeg" name="tomeg" required></div>
-<div class="mb-3"><label for="egyenlitori_sugar" class="form-label">Egyenlítői sugara (Földhöz viszonyítva)</label><input type="number" step="any" min="0" class="form-control" id="egyenlitori_sugar" name="egyenlitori_sugar" required></div>
-<div class="mb-3"><label for="holdak_szama" class="form-label">Holdak száma</label><input type="number" min="0" step="1" class="form-control" id="holdak_szama" name="holdak_szama" required></div>
-<div class="mb-3"><label for="nap_tavolsag" class="form-label">Távolság a Naptól (AU)</label><input type="number" step="any" min="0" class="form-control" id="nap_tavolsag" name="nap_tavolsag" required></div>
-<div class="mb-3"><label for="fold_tavolsag" class="form-label">Távolság a Földtől (AU)</label><input type="number" step="any" min="0" class="form-control" id="fold_tavolsag" name="fold_tavolsag" required></div>
-<div class="mb-3"><label for="leiras" class="form-label">Főbb tudnivalók az égitestről</label><textarea class="form-control" id="leiras" name="leiras" rows="3" required></textarea></div>
-<div class="mb-3"><label for="url" class="form-label">A bolygóról készült fénykép linkje</label><input type="url" class="form-control" id="url" name="url" placeholder="https://..." required></div>
-<div class="text-center"><button class="btn btn-primary px-5" type="submit">Feltöltés</button></div></form></main></div>
-<script src="dist/bootstrap/js/bootstrap.bundle.min.js"></script><script src="frontend.js"></script></body></html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolygó hozzáadása</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html">Kezdőoldal</a>
+        <a href="bolygok.html">Bolygók</a>
+        <a href="hozzaadas.html">Hozzáadás</a>
+        <a href="bolygotorles.html">Törlés</a>
+    </nav>
+
+    <h1>Új bolygó hozzáadása</h1>
+
+    <p id="uzenet"></p>
+
+    <form id="hozzaadasForm">
+
+        <label>Bolygó neve</label>
+        <input type="text" id="neve" required>
+
+        <label>Típusa</label>
+        <select id="tipus_id" required>
+            <option value="">Válassz típust</option>
+        </select>
+
+        <label>Tömege</label>
+        <input type="number" id="tomeg" required>
+
+        <label>Egyenlítői sugara</label>
+        <input type="number" id="egyenlitori_sugar" required>
+
+        <label>Holdak száma</label>
+        <input type="number" id="holdak_szama" required>
+
+        <label>Távolsága a Naptól</label>
+        <input type="number" id="nap_tavolsag" required>
+
+        <label>Távolsága a Földtől</label>
+        <input type="number" id="fold_tavolsag">
+
+        <label>Leírás</label>
+        <textarea id="leiras"></textarea>
+
+        <label>Kép linkje</label>
+        <input type="text" id="url">
+
+        <button type="submit">Hozzáadás</button>
+
+    </form>
+
+    <script src="frontend.js"></script>
+
+</body>
+</html>

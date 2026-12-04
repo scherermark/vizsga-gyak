@@ -1,18 +1,79 @@
-/* Egységes, reszponzív megjelenés */
-body { background: #dce8f4; color: #17243a; }
-.container.page-wrap { min-height: 100vh; background: #a4bedb; padding-bottom: 2rem; }
-.navbar { background: rgba(255,255,255,.25); }
-.navbar .nav-link { color: #25364b; }
-.navbar .nav-link.active { color: rgb(100,100,160); font-weight: bold; }
-h1, h2 { color: rgb(100,100,160); }
-.start { background-image: url("img/solar-system.jpg"); background-position: center; background-repeat: no-repeat; background-size: cover; min-height: 100vh; color: white; }
-.start .navbar { background: rgba(0,0,0,.45); }
-.hero-content { padding-top: 16vh; }
-.hero-content h1 { color: white; font-size: clamp(2rem, 5vw, 4rem); background: rgba(0,0,0,.5); padding: 1rem; }
-.hero-content p { max-width: 700px; font-size: 1.2rem; background: rgba(0,0,0,.5); padding: 1rem; }
-.form-area { max-width: 760px; margin: 1rem auto; padding: 1.5rem; background: rgba(255,255,255,.35); border-radius: 12px; }
-.planet-card { border: 1px solid #879bb2; box-shadow: 0 3px 8px rgba(0,0,0,.12); }
-.planet-card .card-header { background: #647d9a; color: #fff; }
-.planet-card .card-body p { margin-bottom: .65rem; }
-.planet-card .card-img-bottom { width: 100%; height: 230px; object-fit: contain; background: #fff; }
-@media (max-width: 575px) { .hero-content { padding-top: 8vh; } .form-area { padding: 1rem; } }
+
+body {
+    background-color: #101a2b;
+    color: white;
+    font-family: Arial;
+    margin: 0;
+}
+
+nav {
+    background-color: #050b16;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: lightblue;
+}
+
+h1 {
+    text-align: center;
+    color: lightblue;
+}
+
+p {
+    text-align: center;
+}
+
+img {
+    width: 80%;
+    display: block;
+    margin: 20px auto;
+}
+
+form {
+    width: 80%;
+    max-width: 500px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #2386c8;
+    color: white;
+    padding: 10px;
+    border: none;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #12649a;
+}
+
+.kartya {
+    background-color: #1d2b42;
+    padding: 15px;
+    margin: 15px;
+    border-radius: 10px;
+}
+
+#uzenet {
+    color: orange;
+}
