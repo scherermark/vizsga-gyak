@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock and roll</title>
+    
+<link rel="stylesheet" href="dist/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="style.css"></head>
+
+<body>
+    <div class="container">
+        <nav class="navbar navbar-expand-md navbar-light d-none d-md-block">
+            <div class="container-fluid">
+                <div class="collapse navbar-collapse" id="navbarRealEstateAgency">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link"  href="index.html">Kezdőoldal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page"  href="#">A rock zene nagy csapatai</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="hozzaadasEgyuttes.html">Együttes feltöltése</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <h2 class="mb-4 text-center">A Rock and Roll nagyjai</h2>
+        <div id="zenekarLista" class="row"></div>
+    </div>
+    <script>
+    const API = 'http://localhost:3000/api';
+    fetch(API + '/zenekar').then(r => r.json()).then(zenekarok => {
+        const lista = document.getElementById('zenekarLista');
+        zenekarok.forEach(z => {
+            const veg = z.aktiv_evek.toLowerCase().includes('napjaink') ? 2025 : parseInt(z.aktiv_evek.split(/[–-]/).pop());
+            const kezdet = parseInt(z.aktiv_evek.split(/[–-]/)[0]);
+            lista.innerHTML += `<div class="col-12 col-md-6"><div class="card mb-3"><div class="card-header bg-secondary"><b>${z.nev}</b><span class="float-end">Stílus ID: ${z.stilus_id}</span></div><div class="card-body"><p>Származási helye: ${z.orszag}, ${z.varos}</p><p>Aktív évek: ${z.aktiv_evek}</p><p>Tagok: ${z.tagok}</p><p>Legsikeresebb album: ${z.legsikeresebb_album}</p></div><img class="card-img-bottom p-2 img-fluid" src="${z.kep_url}" alt="${z.nev}" onerror="this.style.display='none'"><div class="card-footer text-center"><button class="btn btn-outline-secondary" onclick="alert('${z.nev} ${veg-kezdet} évig játszott együtt')">Aktív évek száma</button></div></div></div>`;
+        });
+    }).catch(() => document.getElementById('zenekarLista').innerHTML = '<p>Nem sikerült betölteni az adatokat. Ellenőrizd, fut-e a backend!</p>');
+    </script>
+ src="dist/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+        
+    </script>
+</body>
+
+</html>
+

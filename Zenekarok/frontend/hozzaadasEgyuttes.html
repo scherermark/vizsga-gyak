@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta >
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock and roll</title>
+    
+<link rel="stylesheet" href="dist/bootstrap/css/bootstrap.min.css"><link rel="stylesheet" href="style.css"></head>
+ 
+<body>
+    <div class="container">
+        <nav class="navbar navbar-expand-md navbar-light d-none d-md-block">
+            <div class="container-fluid">
+                <div  id="navbarRealEstateAgency">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link "  href="index.html">Kezdőoldal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="zenekarok.html">A rock zene nagy csapatai</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Együttes feltöltése</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <h2 class="mb-4 text-center"> Egy új együttes rögzítése</h2>
+        <div class="row">
+            <div class="offset-lg-3 offset-md-2 col-lg-6 col-md-8 col-12">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Az együttes neve:</label>
+                    <textarea class="form-control" id="name" rows="1"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="tipus" class="form-label">A zenekar stílusa:</label>
+                    <select class="form-select" id="tipus">
+                        <option value="0">Kérem válasszon</option>
+                        <option value="1"> </option>
+                        <option value="2"> </option>
+                        <option value="3"> </option>
+                        <option value="4"> </option>
+                        <option value="5"> </option>
+                        <option value="6"> </option>
+                        <option value="7"> </option>
+                        <option value="8"> </option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="orszag" class="form-label">Az együttes országa:</label>
+                    <textarea class="form-control" id="orszag" rows="1"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="varos" class="form-label">Az együttes varosa:</label>
+                    <textarea class="form-control" id="varos" rows="1"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="evek" class="form-label">Aktív évek</label>
+                    <textarea class="form-control" id="evek" rows="1" ></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="tagok" class="form-label">Tagok</label>
+                    <textarea class="form-control" id="tagok" rows="1" placeholder="0"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="siker" class="form-label">Legsikeresebb album:</label>
+                    <textarea class="form-control" id="siker" rows="1" ></textarea>
+                </div>
+                
+               
+                <div class="mb-3">
+                    
+                </div>
+                <div class="mb-3">
+                    <label for="kep" class="form-label">Az együttesről készült fénykép linkje:</label>
+                    <input class="form-control" id="kep" type="url" required>
+                </div>
+                <div id="uzenet" class="text-center mb-3"></div>
+                <div class="mb-3 text-center">
+                    <button id="feltoltes" class="btn btn-secondary px-5" type="button">Feltöltés</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="dist/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script>
+const API='http://localhost:3000/api';
+fetch(API+'/stilus').then(r=>r.json()).then(stilusok=>{const sel=document.getElementById('tipus');sel.innerHTML='<option value="">Kérem válasszon</option>';stilusok.forEach(s=>sel.innerHTML+=`<option value="${s.id}">${s.stilus_neve}</option>`);}).catch(()=>document.getElementById('uzenet').textContent='Nem tölthetők be a stílusok.');
+document.getElementById('feltoltes').addEventListener('click',()=>{
+const adat={nev:document.getElementById('name').value.trim(),stilus_id:document.getElementById('tipus').value,orszag:document.getElementById('orszag').value.trim(),varos:document.getElementById('varos').value.trim(),aktiv_evek:document.getElementById('evek').value.trim(),tagok:document.getElementById('tagok').value.trim(),legsikeresebb_album:document.getElementById('siker').value.trim(),kep_url:document.getElementById('kep').value.trim()};
+fetch(API+'/ujzenekar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(adat)}).then(async r=>{if(!r.ok)throw new Error(await r.text());document.getElementById('uzenet').textContent='Sikeres feltöltés!';setTimeout(()=>location.href='zenekarok.html',700);}).catch(e=>document.getElementById('uzenet').textContent='Hiba: '+e.message);
+});
+</script>
+</body>
+
+</html>
